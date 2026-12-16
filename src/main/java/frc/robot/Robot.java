@@ -51,18 +51,18 @@ public class Robot extends TimedRobot {
    * initialization code.
    */
   public Robot() {
-  //  LeftLead = new SparkMax(5,MotorType.kBrushless);
-  // LeftFollow = new SparkMax(6,MotorType.kBrushless);
-  //  RightFollow = new SparkMax(7,MotorType.kBrushless);
-  //  RightLead = new SparkMax(8,MotorType.kBrushless);
+   LeftLead = new SparkMax(5,MotorType.kBrushless);
+  LeftFollow = new SparkMax(6,MotorType.kBrushless);
+   RightFollow = new SparkMax(7,MotorType.kBrushless);
+   RightLead = new SparkMax(8,MotorType.kBrushless);
 
-    // leftencoder = LeftLead.getEncoder();
-    // leftencoder.setPosition(0);
+     leftencoder = LeftLead.getEncoder();
+     leftencoder.setPosition(0);
 
-    // motorConfig = new SparkMaxConfig();
+    motorConfig = new SparkMaxConfig();
 
-    // motorConfig.smartCurrentLimit(10,20);
-    // motorConfig.idleMode(IdleMode.kBrake);
+    motorConfig.smartCurrentLimit(10,20);
+    motorConfig.idleMode(IdleMode.kBrake);
 
 
     // LeftLead.configure(motorConfig,com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
@@ -89,9 +89,9 @@ public class Robot extends TimedRobot {
 
   @Override
   public void autonomousInit() {
-  //  leftencoder.setPosition(0); 
-  //  RightLead.set(0.5);
-  //  LeftLead.set(0.5);
+   leftencoder.setPosition(0); 
+    RightLead.set(0.25);
+    LeftLead.set(0.25);
   
 
   }
@@ -100,13 +100,13 @@ public class Robot extends TimedRobot {
   /** This function is called periodically during autonomous. */
   @Override
   public void autonomousPeriodic() {
-    x = Math.pow(.5,DriverStation.getMatchTime());
-    // RightLead.set();
-    // LeftLead.set(Math.pow(.5,DriverStation.getMatchTime()));
-    //  if (overXft(7)) {
-  //     RightLead.set(0);
-  //     LeftLead.set(0);
-  //  } 
+    x = Math.pow(.25,DriverStation.getMatchTime());
+     RightLead.set(x);
+     LeftLead.set(x);
+      if (overXft(7)) {
+       RightLead.set(0);
+       LeftLead.set(0); 
+      }
   }
 
   /** This function is called once when teleop is enabled. */
