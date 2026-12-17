@@ -5,7 +5,7 @@
 package frc.robot;
 
 import java.security.PrivateKey;
-
+import frc.robot.Cabinet;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkBase;
@@ -28,6 +28,9 @@ public class Robot extends TimedRobot {
 
 
     private double x;
+
+    private Cabinet cupboard;
+
      private SparkMax LeftLead;
      private SparkMax RightLead;
      private SparkMax LeftFollow;
@@ -37,20 +40,14 @@ public class Robot extends TimedRobot {
 
      private RelativeEncoder leftencoder;
 
-     private boolean overXft(double x) {
-      double dist = leftencoder.getPosition() * 2/5 * Math.PI ;
-      if (dist >= x *12)
-      {return true;
-      } else {
-        return false;
-      }
-     };
-
+     
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
   public Robot() {
+    cupboard = new Cabinet(this) ;
+
    LeftLead = new SparkMax(5,MotorType.kBrushless);
   LeftFollow = new SparkMax(6,MotorType.kBrushless);
    RightFollow = new SparkMax(7,MotorType.kBrushless);
@@ -65,12 +62,12 @@ public class Robot extends TimedRobot {
     motorConfig.idleMode(IdleMode.kBrake);
 
 
-    // LeftLead.configure(motorConfig,com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
-    // RightLead.configure(motorConfig,com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    LeftLead.configure(motorConfig,com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    RightLead.configure(motorConfig,com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
-    // LeftFollow.configure(motorConfig.follow(LeftLead), com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    LeftFollow.configure(motorConfig.follow(LeftLead), com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
     
-    // RightFollow.configure(motorConfig.follow(RightLead),com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters );
+    RightFollow.configure(motorConfig.follow(RightLead),com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters );
 
   
   }
@@ -89,10 +86,6 @@ public class Robot extends TimedRobot {
 
   @Override
   public void autonomousInit() {
-   leftencoder.setPosition(0); 
-    RightLead.set(0.25);
-    LeftLead.set(0.25);
-  
 
   }
 
@@ -103,7 +96,7 @@ public class Robot extends TimedRobot {
     x = Math.pow(.25,DriverStation.getMatchTime());
      RightLead.set(x);
      LeftLead.set(x);
-      if (overXft(7)) {
+      if (cupboard.overXft(7)) {
        RightLead.set(0);
        LeftLead.set(0); 
       }
